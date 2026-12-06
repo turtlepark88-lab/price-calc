@@ -230,6 +230,19 @@
   .footnote{font-size:12px; color:#7a8798; margin-top:14px; line-height:1.6}
   .footnote b{color:var(--ink-soft)}
 
+  /* ---------- partner CTA ---------- */
+  .partner-cta{margin-top:14px; border:1px solid #ffd8bf; background:linear-gradient(180deg,#fff7f1,#fff); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
+  .partner-cta .pc-head{display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .partner-cta .pc-title{font-size:14.5px; font-weight:800; letter-spacing:-.3px}
+  .partner-cta .pc-sub{font-size:12.5px; color:var(--ink-soft); margin-top:3px}
+  .partner-cta .pc-btn{
+    appearance:none; display:inline-block; text-decoration:none; font-size:13.5px; font-weight:800; letter-spacing:-.2px;
+    color:#fff; background:linear-gradient(135deg,#ff6a3d,#f0402b); border-radius:10px; padding:12px 16px;
+    white-space:nowrap; box-shadow:0 4px 12px rgba(240,64,43,.22);
+  }
+  .partner-cta .pc-btn:hover{filter:brightness(1.05)}
+  .partner-cta .pc-note{font-size:11.5px; color:#8a6a58; margin:12px 0 0; line-height:1.6; border-top:1px dashed #f0dccd; padding-top:10px}
+
   .resetrow{display:flex; justify-content:flex-end; margin-top:6px}
   .mini{appearance:none; border:none; background:transparent; color:#7a8798; font:inherit; font-size:12.5px; cursor:pointer; text-decoration:underline; padding:6px 2px}
   .mini:hover{color:var(--brand)}
@@ -484,6 +497,17 @@
       </div>
     </div>
 
+    <div class="partner-cta">
+      <div class="pc-head">
+        <div>
+          <div class="pc-title">실제 판매가는 매일 바뀝니다</div>
+          <div class="pc-sub" id="pcFor">입력한 조건과 비슷한 가전 특가 상품을 쿠팡에서 바로 확인해 보세요.</div>
+        </div>
+        <a class="pc-btn" id="pcLink" href="https://link.coupang.com/a/jfHMYIhkvA" target="_blank" rel="noopener sponsored">쿠팡에서 최신 가격 확인하기 ↗</a>
+      </div>
+      <p class="pc-note">이 페이지에는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받는 링크가 포함되어 있습니다. 링크를 통해 구매해도 실제 결제 금액은 달라지지 않습니다.</p>
+    </div>
+
     <!-- AdSense 슬롯: 승인 후 아래 주석을 실제 광고 코드로 교체하세요.
          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
@@ -604,14 +628,28 @@
   }
 
   /* ---------- TAB 2 ---------- */
+  var PARTNER_URL_DEFAULT = 'https://link.coupang.com/a/jfHMYIhkvA';
   var PRESETS = {
-    food:  { name:'미닉스 음식물처리기', price:590000, watts:550,  hours:3,  consum:20000, cycle:3,  rate:200 },
-    dryer: { name:'건조기(히트펌프 9kg)', price:990000, watts:800, hours:1.5, consum:15000, cycle:12, rate:200 },
-    air:   { name:'공기청정기(30평형)', price:600000, watts:50,  hours:24, consum:40000, cycle:12, rate:200 },
-    dehum: { name:'제습기(16L)',        price:550000, watts:350, hours:8,  consum:10000, cycle:12, rate:200 }
+    food:  { name:'미닉스 음식물처리기', price:590000, watts:550,  hours:3,  consum:20000, cycle:3,  rate:200, url:'https://link.coupang.com/a/jfxjrPzTXg' },
+    dryer: { name:'건조기(히트펌프 9kg)', price:990000, watts:800, hours:1.5, consum:15000, cycle:12, rate:200, url:'https://link.coupang.com/a/jfHBmKt1hs' },
+    air:   { name:'공기청정기(30평형)', price:600000, watts:50,  hours:24, consum:40000, cycle:12, rate:200, url:'https://link.coupang.com/a/jfHE3VYRW0' },
+    dehum: { name:'제습기(16L)',        price:550000, watts:350, hours:8,  consum:10000, cycle:12, rate:200, url:'https://link.coupang.com/a/jfHKbT7JLM' }
   };
   var activePreset = null;
   var highlightYears = 3;
+
+  function updatePartnerLink(key){
+    var a = $('pcLink'), sub = $('pcFor');
+    if(!a) return;
+    var p = key && PRESETS[key];
+    if(p && p.url){
+      a.href = p.url;
+      if(sub) sub.textContent = '지금 ' + p.name + ' 인기 상품을 쿠팡에서 바로 확인해 보세요.';
+    } else {
+      a.href = PARTNER_URL_DEFAULT;
+      if(sub) sub.textContent = '입력한 조건과 비슷한 가전 특가 상품을 쿠팡에서 바로 확인해 보세요.';
+    }
+  }
 
   function renderTco(){
     var price = num($('tcoPrice').value);
@@ -715,6 +753,7 @@
       document.querySelectorAll('.chip').forEach(function(c){
         c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
       });
+      updatePartnerLink(key);
       recalc();
     });
   });
@@ -730,6 +769,7 @@
       highlightYears = Number(btn.dataset.years) || 3;
       activePreset = null;
       document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      updatePartnerLink(null);
       activatePanel('panel-tco');
       recalc();
       toast(name + ' 실구매가 ' + won(r.final) + '원을 TCO 구매가로 적용했습니다');
@@ -751,10 +791,12 @@
     $('tcoRate').value = '200'; $('tcoConsum').value = ''; $('tcoCycle').value = '';
     activePreset = null;
     document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+    updatePartnerLink(null);
     recalc();
   });
 
   /* ---------- init ---------- */
+  updatePartnerLink(null);
   document.querySelectorAll('input.num').forEach(function(el){
     if(el.id === 'tcoName'){ el.addEventListener('input', scheduleRecalc); return; }
     var id = el.id;
