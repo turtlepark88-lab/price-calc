@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3b5c">
+<title>최저가정보원 | 가전·생활 실구매가 &amp; 유지비 계산기</title>
+<meta name="description" content="판매처 A·B의 카드 청구할인·적립·배송비까지 반영한 실질 체감 구매가와, 가전제품의 월 전기요금·소모품비를 포함한 1년·3년 총소유비용(TCO)을 바로 계산합니다. 음식물처리기·건조기·공기청정기·제습기 프리셋 제공.">
+<meta name="keywords" content="실구매가 계산기, 가전 유지비, TCO 계산, 전기요금 계산, 카드 청구할인, 공기청정기 유지비, 제습기 전기요금, 건조기 전기요금, 음식물처리기 유지비">
+<meta name="author" content="최저가정보원">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://turtlepark88-lab.github.io/price-calc/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="최저가정보원">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="최저가정보원 | 가전·생활 실구매가 &amp; 유지비 계산기">
+<meta property="og:description" content="카드 할인·포인트·배송비까지 반영한 진짜 구매가 비교(A vs B)와, 전기요금·소모품비를 포함한 1년·3년 총소유비용 계산. 가입 없이 무료.">
+<meta property="og:url" content="https://turtlepark88-lab.github.io/price-calc/">
+<meta property="og:image" content="https://turtlepark88-lab.github.io/price-calc/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="최저가정보원 | 가전·생활 실구매가 &amp; 유지비 계산기">
+<meta name="twitter:description" content="카드 할인·포인트·배송비까지 반영한 실구매가 비교와 1년·3년 총소유비용 계산기.">
+<meta name="twitter:image" content="https://turtlepark88-lab.github.io/price-calc/og.png">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "최저가정보원 | 가전·생활 실구매가 & 유지비 계산기",
+  "url": "https://turtlepark88-lab.github.io/price-calc/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "판매처별 카드 청구할인·적립·배송비를 반영한 실구매가 비교와 가전제품의 전기요금·소모품비를 포함한 1년·3년 총소유비용(TCO) 계산기.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "최저가정보원", "url": "https://goldmoneytree-us.blogspot.com/" }
+}
+</script>
+
+<style>
+  :root{
+    --ink:#101b2d;
+    --ink-soft:#4b5b70;
+    --line:#dde4ee;
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --brand:#0b3b5c;
+    --brand-2:#0f7a6c;
+    --accent:#1f6feb;
+    --win:#0f7a6c;
+    --win-bg:#e8f6f1;
+    --lose:#8a5a00;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(16,27,45,.06), 0 8px 24px rgba(16,27,45,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55; font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  /* ---------- header ---------- */
+  header.site{
+    background:linear-gradient(135deg,#0b3b5c 0%,#0d4f66 55%,#0f7a6c 100%);
+    color:#fff; padding:22px 0 18px;
+  }
+  .brand{display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none}
+  .brand:hover{text-decoration:none}
+  .brand .mark{
+    width:44px; height:44px; flex:0 0 44px; border-radius:12px;
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35);
+    display:grid; place-items:center; font-weight:800; font-size:19px; letter-spacing:-.5px;
+  }
+  .brand h1{font-size:19px; margin:0; font-weight:800; letter-spacing:-.4px; line-height:1.3}
+  .brand h1 .sub{display:block; font-weight:600; font-size:13px; opacity:.85; letter-spacing:0}
+  .brand .go{font-size:12px; opacity:.8; white-space:nowrap; border-bottom:1px dotted rgba(255,255,255,.5)}
+  .tagline{margin:14px 0 0; font-size:14px; color:rgba(255,255,255,.88); max-width:62ch}
+  @media (max-width:640px){
+    .brand h1{font-size:16px}
+    .brand .go{display:none}
+    .tagline{font-size:13px}
+  }
+
+  /* ---------- tabs ---------- */
+  nav.tabs{position:sticky; top:0; z-index:20; background:rgba(244,247,251,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  nav.tabs .wrap{display:flex; gap:8px; padding-top:10px}
+  .tab{
+    appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink-soft);
+    font:inherit; font-weight:700; font-size:14.5px; padding:11px 16px; border-radius:999px 999px 0 0;
+    border-bottom:none; cursor:pointer; flex:1 1 0; max-width:360px;
+  }
+  .tab[aria-selected="true"]{background:var(--brand); color:#fff; border-color:var(--brand)}
+  .tab small{display:block; font-weight:500; font-size:11.5px; opacity:.75; margin-top:1px}
+
+  main{padding:22px 0 40px}
+
+  .panel[hidden]{display:none}
+  .intro{font-size:13.5px; color:var(--ink-soft); margin:0 0 16px}
+  .intro strong{color:var(--ink)}
+
+  /* ---------- cards / forms ---------- */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:760px){ .grid2{grid-template-columns:1fr} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+  .store{padding:0; overflow:hidden}
+  .store-head{display:flex; align-items:center; gap:8px; padding:13px 16px; border-bottom:1px solid var(--line); background:#f9fbfe; flex-wrap:wrap}
+  .badge{
+    width:26px; height:26px; border-radius:8px; background:var(--brand); color:#fff;
+    display:grid; place-items:center; font-weight:800; font-size:14px; flex:0 0 26px;
+  }
+  .store[data-store="B"] .badge{background:var(--brand-2)}
+  .store-head input{
+    font:inherit; font-weight:700; font-size:15px; color:var(--ink);
+    border:1px solid transparent; background:transparent; border-radius:8px; padding:4px 6px; width:min(190px,60%);
+  }
+  .store-head input:hover{border-color:var(--line); background:#fff}
+  .store-head input:focus{outline:none; border-color:var(--accent); background:#fff}
+  .store-body{padding:14px 16px 16px}
+
+  .field{display:grid; grid-template-columns:1fr 132px; gap:10px; align-items:center; margin-bottom:9px}
+  .field > label{font-size:13.5px; color:var(--ink-soft)}
+  .field .hint{display:block; font-size:11.5px; color:#7a8798; margin-top:1px}
+  .inputwrap{position:relative; display:flex}
+  input.num, select.unit{
+    font:inherit; font-size:14.5px; font-weight:600; font-variant-numeric:tabular-nums;
+    width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--ink);
+    text-align:right;
+  }
+  input.num{padding-right:26px}
+  input.num:focus, select.unit:focus{outline:2px solid rgba(31,111,235,.35); outline-offset:1px; border-color:var(--accent)}
+  .unit-tail{position:absolute; right:9px; top:50%; transform:translateY(-50%); font-size:12px; color:#8a97a8; pointer-events:none}
+  .pointrow{display:grid; grid-template-columns:1fr 86px; gap:6px}
+  select.unit{text-align:center; padding:9px 4px; cursor:pointer; text-align:center}
+  .field.slim{grid-template-columns:1fr 132px}
+
+  /* ---------- results ---------- */
+  .results{margin-top:16px}
+  .verdict{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    background:var(--win-bg); border:1px solid #bfe6da; color:#0b5d51;
+    border-radius:var(--radius); padding:14px 16px; margin-bottom:12px;
+  }
+  .verdict .big{font-size:16px; font-weight:800; letter-spacing:-.3px}
+  .verdict .amount{font-weight:800; font-variant-numeric:tabular-nums}
+  .verdict .note{font-size:12.5px; color:#2f6b60; width:100%}
+  .verdict.tie{background:#eef2f8; border-color:#cfd9e6; color:var(--ink-soft)}
+  .verdict.tie .note{color:var(--ink-soft)}
+
+  .rescard{padding:16px; position:relative}
+  .rescard.win{border-color:#8fd3c0; box-shadow:0 0 0 2px rgba(15,122,108,.14), var(--shadow)}
+  .rescard .rc-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:2px}
+  .rescard .rc-name{font-size:14px; font-weight:800; letter-spacing:-.2px}
+  .rescard .flag{font-size:11px; font-weight:800; color:#fff; background:var(--win); padding:2px 8px; border-radius:999px}
+  .final{font-size:26px; font-weight:800; letter-spacing:-.8px; font-variant-numeric:tabular-nums; margin:6px 0 2px}
+  .final small{font-size:13px; font-weight:600; color:var(--ink-soft); letter-spacing:0}
+  .sublabel{font-size:11.5px; color:#7a8798; margin-bottom:10px}
+  .break{border-top:1px dashed var(--line); padding-top:10px; margin-top:4px; font-size:13px}
+  .break div{display:flex; justify-content:space-between; gap:8px; padding:3px 0; font-variant-numeric:tabular-nums}
+  .break .k{color:var(--ink-soft)}
+  .break .minus{color:#b42318}
+  .break .plus{color:#0b5d51}
+  .break .total{border-top:1px solid var(--line); margin-top:6px; padding-top:7px; font-weight:800}
+  .tco-btns{display:flex; gap:6px; margin-top:12px}
+  .ghost{
+    appearance:none; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--brand); border-radius:9px; padding:8px 10px; flex:1;
+  }
+  .ghost:hover{background:#f2f7fb; border-color:#bcd3e8}
+
+  /* ---------- TCO ---------- */
+  .presets{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  .chip{
+    appearance:none; font:inherit; font-size:13px; font-weight:700; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--ink-soft); border-radius:999px; padding:8px 13px;
+  }
+  .chip:hover{border-color:#bcd3e8; color:var(--brand)}
+  .chip[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:#fff}
+  .tco-form{padding:16px}
+  .tco-form h2, .cmp h2{font-size:15px; margin:0 0 12px; letter-spacing:-.3px}
+  .tco-form .field{grid-template-columns:1fr 120px}
+  .tco-form .field .unit-tail{right:9px}
+  .tco-form .field input{padding-right:44px}
+
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px}
+  @media (max-width:640px){ .stats{grid-template-columns:1fr} }
+  .stat{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow)}
+  .stat .k{font-size:12.5px; color:var(--ink-soft); font-weight:600}
+  .stat .v{font-size:22px; font-weight:800; letter-spacing:-.6px; font-variant-numeric:tabular-nums; margin-top:2px}
+  .stat .v small{font-size:12.5px; color:var(--ink-soft); font-weight:600}
+  .stat.emph{background:linear-gradient(160deg,#0b3b5c,#0f7a6c); border-color:transparent; color:#fff}
+  .stat.emph .k{color:rgba(255,255,255,.8)}
+  .stat.emph .v small{color:rgba(255,255,255,.8)}
+
+  .tco-total{margin-top:12px; padding:16px}
+  .tco-total .row{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px dashed var(--line); flex-wrap:wrap}
+  .tco-total .row:last-child{border-bottom:none}
+  .tco-total .row .k{font-size:14px; font-weight:700}
+  .tco-total .row .k span{display:block; font-size:11.5px; font-weight:500; color:#7a8798}
+  .tco-total .row .v{font-size:19px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.5px}
+  .tco-total .row.hl{background:var(--win-bg); border-radius:10px; padding:10px 12px; border-bottom:none; margin:6px -4px; box-shadow:inset 0 0 0 1px #bfe6da}
+  .tco-total .row.hl .v{color:#0b5d51}
+  .bar{margin-top:14px}
+  .bar .track{height:10px; border-radius:999px; background:#e6ecf4; overflow:hidden; display:flex}
+  .bar .seg-a{background:var(--brand)}
+  .bar .seg-b{background:#7fd1c0}
+  .bar .legend{display:flex; gap:14px; font-size:12px; color:var(--ink-soft); margin-top:7px; flex-wrap:wrap}
+  .bar .legend i{display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:5px}
+  .footnote{font-size:12px; color:#7a8798; margin-top:14px; line-height:1.6}
+  .footnote b{color:var(--ink-soft)}
+
+  .resetrow{display:flex; justify-content:flex-end; margin-top:6px}
+  .mini{appearance:none; border:none; background:transparent; color:#7a8798; font:inherit; font-size:12.5px; cursor:pointer; text-decoration:underline; padding:6px 2px}
+  .mini:hover{color:var(--brand)}
+
+  /* ---------- ads / footer ---------- */
+  .adslot{margin:22px 0; padding:14px; border:1px dashed #cfd9e6; border-radius:var(--radius); text-align:center; color:#93a0b1; font-size:12px; background:#fbfcfe}
+  footer.site{border-top:1px solid var(--line); background:#fff; padding:22px 0 30px; font-size:12.5px; color:var(--ink-soft)}
+  footer.site .wrap{display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between; align-items:center}
+  footer.site nav{display:flex; gap:14px; flex-wrap:wrap}
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); opacity:0; pointer-events:none;
+    background:var(--ink); color:#fff; font-size:13.5px; font-weight:600; padding:11px 16px; border-radius:999px;
+    transition:opacity .2s, transform .2s; z-index:50; max-width:calc(100% - 32px);
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="https://goldmoneytree-us.blogspot.com/" title="최저가정보원 블로그로 이동">
+      <span class="mark" aria-hidden="true">최</span>
+      <h1>최저가정보원
+        <span class="sub">가전·생활 실구매가 &amp; 유지비 계산기</span>
+      </h1>
+      <span class="go">블로그 바로가기 ↗</span>
+    </a>
+    <p class="tagline">카드 청구할인·포인트·배송비까지 넣은 <b>진짜 내 돈</b>으로 판매처를 비교하고, 전기요금·소모품비까지 더한 <b>1년·3년 총소유비용</b>으로 다시 확인하세요. 회원가입 없이 무료.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="계산기 선택">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="tab-a" aria-controls="panel-compare" aria-selected="true" data-target="panel-compare">
+      판매처별 실구매가 비교 (A vs B)
+      <small>할인·적립 반영한 실제 결제액</small>
+    </button>
+    <button class="tab" role="tab" id="tab-b" aria-controls="panel-tco" aria-selected="false" data-target="panel-tco">
+      가전 월간·연간 유지비 (TCO)
+      <small>전기요금 + 소모품비</small>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= TAB 1 ================= -->
+  <section class="panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-a">
+    <p class="intro">같은 제품을 두 판매처에서 살 때, <strong>제값</strong>이 아니라 <strong>내 통장에서 빠져나가는 돈</strong>으로 비교합니다. 카드 청구할인은 결제금액 기준으로 계산하고, 한도를 넘으면 한도까지만 반영합니다.</p>
+
+    <div class="grid2">
+      <!-- A -->
+      <article class="card store" data-store="A">
+        <div class="store-head">
+          <span class="badge" aria-hidden="true">A</span>
+          <input id="nameA" type="text" value="판매처 A" maxlength="18" aria-label="판매처 A 이름">
+        </div>
+        <div class="store-body">
+          <div class="field">
+            <label for="saleA">판매가</label>
+            <div class="inputwrap"><input class="num" id="saleA" inputmode="numeric" value="1,290,000"><span class="unit-tail">원</span></div>
+          </div>
+          <div class="field">
+            <label for="instA">즉시 할인 / 쿠폰<span class="hint">상품 쿠폰·즉시할인 합계</span></label>
+            <div class="inputwrap"><input class="num" id="instA" inputmode="numeric" value="0"><span class="unit-tail">원</span></div>
+          </div>
+          <div class="field">
+            <label for="cardPctA">카드 청구할인<span class="hint">결제금액의 할인율</span></label>
+            <div class="inputwrap"><input class="num" id="cardPctA" inputmode="decimal" value="5"><span class="unit-tail">%</span></div>
+          </div>
+          <div class="field">
+            <label for="cardCapA">할인 한도<span class="hint">0이면 한도 없음</span></label>
+            <div class="inputwrap"><input class="num" id="cardCapA" inputmode="numeric" value="50,000"><span class="unit-tail">원</span></div>
+          </div>
+          <div class="field">
+            <label for="pointA">적립 포인트</label>
+            <div class="pointrow">
+              <div class="inputwrap"><input class="num" id="pointA" inputmode="decimal" value="1"></div>
+              <select class="unit" id="pointUnitA" aria-label="적립 단위">
+                <option value="pct">%</option>
+                <option value="won">원</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="shipA">배송비</label>
+            <div class="inputwrap"><input class="num" id="shipA" inputmode="numeric" value="0"><span class="unit-tail">원</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- B -->
+      <article class="card store" data-store="B">
+        <div class="store-head">
+          <span class="badge" aria-hidden="true">B</span>
+          <input id="nameB" type="text" value="판매처 B" maxlength="18" aria-label="판매처 B 이름">
+        </div>
+        <div class="store-body">
+          <div class="field">
+            <label for="saleB">판매가</label>
+            <div class="inputwrap"><input class="num" id="saleB" inputmode="numeric" value="1,340,000"><span class="unit-tail">원</span></div>
+          </div>
+          <div class="field">
+            <label for="instB">즉시 할인 / 쿠폰<span class="hint">상품 쿠폰·즉시할인 합계</span></label>
+            <div class="inputwrap"><input class="num" id="instB" inputmode="numeric" value="100,000"><span class="unit-tail">원</span></div>
+          </div>
+          <div class="field">
+            <label for="cardPctB">카드 청구할인<span class="hint">결제금액의 할인율</span></label>
+            <div class="inputwrap"><input class="num" id="cardPctB" inputmode="decimal" value="7"><span class="unit-tail">%</span></div>
+          </div>
+          <div class="field">
+            <label for="cardCapB">할인 한도<span class="hint">0이면 한도 없음</span></label>
+            <div class="inputwrap"><input class="num" id="cardCapB" inputmode="numeric" value="100,000"><span class="unit-tail">원</span></div>
+          </div>
+          <div class="field">
+            <label for="pointB">적립 포인트</label>
+            <div class="pointrow">
+              <div class="inputwrap"><input class="num" id="pointB" inputmode="decimal" value="30,000"></div>
+              <select class="unit" id="pointUnitB" aria-label="적립 단위">
+                <option value="pct">%</option>
+                <option value="won" selected>원</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="shipB">배송비</label>
+            <div class="inputwrap"><input class="num" id="shipB" inputmode="numeric" value="3,000"><span class="unit-tail">원</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="results">
+      <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+      <div class="grid2">
+        <article class="card rescard" id="resA">
+          <div class="rc-head"><span class="rc-name" data-name-for="A">판매처 A</span><span class="flag" data-flag="A" hidden>더 유리</span></div>
+          <div class="final" data-final="A">0<small>원</small></div>
+          <div class="sublabel">실질 체감 구매가 (배송비 포함)</div>
+          <div class="break" data-break="A"></div>
+          <div class="tco-btns">
+            <button class="ghost" data-tco="A" data-years="1">1년 TCO 보기 →</button>
+            <button class="ghost" data-tco="A" data-years="3">3년 TCO 보기 →</button>
+          </div>
+        </article>
+        <article class="card rescard" id="resB">
+          <div class="rc-head"><span class="rc-name" data-name-for="B">판매처 B</span><span class="flag" data-flag="B" hidden>더 유리</span></div>
+          <div class="final" data-final="B">0<small>원</small></div>
+          <div class="sublabel">실질 체감 구매가 (배송비 포함)</div>
+          <div class="break" data-break="B"></div>
+          <div class="tco-btns">
+            <button class="ghost" data-tco="B" data-years="1">1년 TCO 보기 →</button>
+            <button class="ghost" data-tco="B" data-years="3">3년 TCO 보기 →</button>
+          </div>
+        </article>
+      </div>
+      <p class="footnote"><b>계산 방식</b> — 실질 체감 구매가 = (판매가 − 즉시할인) − 카드 청구할인 − 적립 포인트 + 배송비. 카드 청구할인은 (판매가 − 즉시할인)에 할인율을 곱하고 한도에서 자릅니다. 적립 포인트는 현금처럼 쓸 수 있는 조건일 때만 그대로 빼며, 실제 사용 조건(최소 결제액·유효기간)은 판매처 안내를 확인하세요.</p>
+      <div class="resetrow"><button class="mini" id="resetCompare">A·B 입력 초기화</button></div>
+    </div>
+
+    <!-- AdSense 슬롯: 승인 후 아래 주석을 실제 광고 코드로 교체하세요.
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+    <div class="adslot" aria-hidden="true">광고 영역 (Google AdSense 승인 후 게재)</div>
+  </section>
+
+  <!-- ================= TAB 2 ================= -->
+  <section class="panel" id="panel-tco" role="tabpanel" aria-labelledby="tab-b" hidden>
+    <p class="intro">가전은 사는 순간의 가격보다 <strong>쓰는 동안 나가는 돈</strong>이 더 큽니다. 소비전력과 하루 사용시간으로 월 전기요금을, 교체 주기로 소모품비를 계산해 1년·3년 총소유비용을 보여줍니다.</p>
+
+    <div class="presets" role="group" aria-label="제품 프리셋">
+      <button class="chip" data-preset="food" aria-pressed="false">미닉스 음식물처리기</button>
+      <button class="chip" data-preset="dryer" aria-pressed="false">건조기</button>
+      <button class="chip" data-preset="air" aria-pressed="false">공기청정기</button>
+      <button class="chip" data-preset="dehum" aria-pressed="false">제습기</button>
+    </div>
+
+    <div class="grid2">
+      <article class="card tco-form">
+        <h2>제품·사용 조건</h2>
+        <div class="field">
+          <label for="tcoName">제품명<span class="hint">프리셋을 누르면 자동 입력</span></label>
+          <div class="inputwrap"><input class="num" id="tcoName" inputmode="text" value="" placeholder="예: 공기청정기" style="text-align:right"></div>
+        </div>
+        <div class="field">
+          <label for="tcoPrice">제품 실구매가</label>
+          <div class="inputwrap"><input class="num" id="tcoPrice" inputmode="numeric" value="600,000"><span class="unit-tail">원</span></div>
+        </div>
+        <div class="field">
+          <label for="tcoWatts">소비전력</label>
+          <div class="inputwrap"><input class="num" id="tcoWatts" inputmode="numeric" value="50"><span class="unit-tail">W</span></div>
+        </div>
+        <div class="field">
+          <label for="tcoHours">하루 사용시간</label>
+          <div class="inputwrap"><input class="num" id="tcoHours" inputmode="decimal" value="24"><span class="unit-tail">시간</span></div>
+        </div>
+        <div class="field">
+          <label for="tcoRate">전기요금 단가<span class="hint">기본 200원/kWh</span></label>
+          <div class="inputwrap"><input class="num" id="tcoRate" inputmode="numeric" value="200"><span class="unit-tail">원</span></div>
+        </div>
+        <div class="field">
+          <label for="tcoConsum">소모품·필터 가격<span class="hint">없으면 0</span></label>
+          <div class="inputwrap"><input class="num" id="tcoConsum" inputmode="numeric" value="40,000"><span class="unit-tail">원</span></div>
+        </div>
+        <div class="field">
+          <label for="tcoCycle">교체 주기</label>
+          <div class="inputwrap"><input class="num" id="tcoCycle" inputmode="numeric" value="12"><span class="unit-tail">개월</span></div>
+        </div>
+        <div class="resetrow"><button class="mini" id="resetTco">입력 초기화</button></div>
+      </article>
+
+      <div>
+        <div class="stats">
+          <div class="stat">
+            <div class="k">월 전기요금</div>
+            <div class="v" id="outElec">0<small>원</small></div>
+          </div>
+          <div class="stat">
+            <div class="k">월 소모품비</div>
+            <div class="v" id="outConsum">0<small>원</small></div>
+          </div>
+          <div class="stat emph">
+            <div class="k">월 총 유지비</div>
+            <div class="v" id="outMonthly">0<small>원</small></div>
+          </div>
+        </div>
+
+        <article class="card tco-total">
+          <div class="row" id="row1y">
+            <div class="k">1년 총소유비용<span>구매가 + 유지비 12개월</span></div>
+            <div class="v" id="out1y">0원</div>
+          </div>
+          <div class="row" id="row3y">
+            <div class="k">3년 총소유비용<span>구매가 + 유지비 36개월</span></div>
+            <div class="v" id="out3y">0원</div>
+          </div>
+          <div class="row" style="border-bottom:none">
+            <div class="k">월 유지비 ÷ 구매가<span>부담 비율</span></div>
+            <div class="v" id="outRatio" style="font-size:15px">0%</div>
+          </div>
+          <div class="bar">
+            <div class="track" aria-hidden="true"><div class="seg-a" id="barA" style="width:100%"></div><div class="seg-b" id="barB" style="width:0%"></div></div>
+            <div class="legend">
+              <span><i style="background:var(--brand)"></i>구매가 <b id="legA">0원</b></span>
+              <span><i style="background:#7fd1c0"></i>3년 유지비 <b id="legB">0원</b></span>
+            </div>
+          </div>
+        </article>
+
+        <div class="footnote" id="tcoNote"></div>
+      </div>
+    </div>
+
+    <!-- AdSense 슬롯: 승인 후 아래 주석을 실제 광고 코드로 교체하세요.
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+    <div class="adslot" aria-hidden="true">광고 영역 (Google AdSense 승인 후 게재)</div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 최저가정보원 · 본 계산기는 참고용이며 실제 청구 금액은 판매처·카드사·한전 요금제에 따라 달라질 수 있습니다.</div>
+    <nav>
+      <a href="https://goldmoneytree-us.blogspot.com/" target="_blank" rel="noopener">블로그</a>
+      <a href="https://goldmoneytree-us.blogspot.com/p/blog-page.html" target="_blank" rel="noopener">개인정보처리방침</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var won = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
+  var num = function(v){ var s = String(v||'').replace(/[^0-9.]/g,''); var n = parseFloat(s); return isFinite(n) ? n : 0; };
+
+  /* ---------- comma formatting on typing ---------- */
+  function bindWon(el){
+    if(!el) return;
+    el.addEventListener('input', function(){
+      var raw = el.value.replace(/[^0-9]/g,'');
+      el.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
+      scheduleRecalc();
+    });
+  }
+  function bindDecimal(el){
+    if(!el) return;
+    el.addEventListener('input', function(){
+      var raw = el.value.replace(/[^0-9.]/g,'');
+      var parts = raw.split('.');
+      raw = parts.shift() + (parts.length ? '.' + parts.join('').slice(0,2) : '');
+      el.value = raw;
+      scheduleRecalc();
+    });
+  }
+
+  /* ---------- TAB 1 ---------- */
+  function storeData(k){
+    var pctCard = num($('cardPct'+k).value);
+    var cap = num($('cardCap'+k).value);
+    return {
+      name: ($('name'+k).value || ('판매처 ' + k)).trim(),
+      sale: num($('sale'+k).value),
+      inst: num($('inst'+k).value),
+      cardPct: pctCard,
+      cardCap: cap,
+      pointUnit: $('pointUnit'+k).value,
+      pointVal: num($('point'+k).value),
+      ship: num($('ship'+k).value)
+    };
+  }
+  function compute(d){
+    var pay = Math.max(0, d.sale - d.inst);
+    var cardCalc = pay * d.cardPct / 100;
+    var cardDisc = d.cardCap > 0 ? Math.min(cardCalc, d.cardCap) : cardCalc;
+    var point = d.pointUnit === 'pct' ? pay * d.pointVal / 100 : d.pointVal;
+    point = Math.min(point, pay); // 적립이 결제액을 넘지 않도록
+    if(cardDisc > pay) cardDisc = pay;
+    var final = Math.max(pay - cardDisc - point, 0) + d.ship;
+    return { pay: pay, cardDisc: cardDisc, point: point, final: final, cardCalc: cardCalc };
+  }
+
+  function renderCompare(){
+    var A = storeData('A'), B = storeData('B');
+    var rA = compute(A), rB = compute(B);
+
+    [['A',A,rA],['B',B,rB]].forEach(function(row){
+      var k = row[0], d = row[1], r = row[2];
+      document.querySelectorAll('[data-name-for="'+k+'"]').forEach(function(el){ el.textContent = d.name; });
+      var fin = document.querySelector('[data-final="'+k+'"]');
+      fin.innerHTML = won(r.final) + '<small>원</small>';
+      var b = document.querySelector('[data-break="'+k+'"]');
+      b.innerHTML =
+        '<div><span class="k">판매가</span><span>' + won(d.sale) + '원</span></div>' +
+        '<div><span class="k">− 즉시 할인·쿠폰</span><span class="minus">' + (d.inst ? '−' + won(d.inst) + '원' : '0원') + '</span></div>' +
+        '<div><span class="k">− 카드 청구할인 (' + d.cardPct + '%)</span><span class="minus">' + (r.cardDisc ? '−' + won(r.cardDisc) + '원' : '0원') + '</span></div>' +
+        (d.cardCap > 0 && r.cardCalc > d.cardCap ? '<div><span class="k" style="font-size:11.5px;color:#b42318">└ 한도 ' + won(d.cardCap) + '원 적용</span><span></span></div>' : '') +
+        '<div><span class="k">− 적립 포인트</span><span class="minus">' + (r.point ? '−' + won(r.point) + '원' : '0원') + '</span></div>' +
+        '<div><span class="k">+ 배송비</span><span class="plus">' + (d.ship ? '+' + won(d.ship) + '원' : '0원') + '</span></div>' +
+        '<div class="total"><span class="k">실질 체감 구매가</span><span>' + won(r.final) + '원</span></div>';
+    });
+
+    var diff = Math.abs(rA.final - rB.final);
+    var verdict = $('verdict');
+    var flagA = document.querySelector('[data-flag="A"]'), flagB = document.querySelector('[data-flag="B"]');
+    var cardA = $('resA'), cardB = $('resB');
+    flagA.hidden = true; flagB.hidden = true;
+    cardA.classList.remove('win'); cardB.classList.remove('win');
+
+    if(rA.final === rB.final){
+      verdict.className = 'verdict tie';
+      verdict.innerHTML = '<span class="big">두 판매처 실구매가가 같습니다</span>' +
+        '<span class="note">할인·적립·배송비 조건을 조정하면 차이가 생깁니다.</span>';
+    } else {
+      var winK = rA.final < rB.final ? 'A' : 'B';
+      var winD = winK === 'A' ? A : B;
+      var winR = winK === 'A' ? rA : rB;
+      var loseR = winK === 'A' ? rB : rA;
+      var gapPct = loseR.final > 0 ? (diff / loseR.final) * 100 : 0;
+      verdict.className = 'verdict';
+      verdict.innerHTML =
+        '<span class="big">' + winD.name + '이 <span class="amount">' + won(diff) + '원</span> 더 유리합니다</span>' +
+        '<span class="note">실구매가 ' + won(winR.final) + '원 · 상대 대비 ' + gapPct.toFixed(1) + '% 저렴 · 차액 ' + won(diff) + '원은 36개월 환산 월 ' + won(diff/36) + '원꼴</span>';
+      document.querySelector('[data-flag="'+winK+'"]').hidden = false;
+      if(winK === 'A') cardA.classList.add('win'); else cardB.classList.add('win');
+    }
+  }
+
+  /* ---------- TAB 2 ---------- */
+  var PRESETS = {
+    food:  { name:'미닉스 음식물처리기', price:590000, watts:550,  hours:3,  consum:20000, cycle:3,  rate:200 },
+    dryer: { name:'건조기(히트펌프 9kg)', price:990000, watts:800, hours:1.5, consum:15000, cycle:12, rate:200 },
+    air:   { name:'공기청정기(30평형)', price:600000, watts:50,  hours:24, consum:40000, cycle:12, rate:200 },
+    dehum: { name:'제습기(16L)',        price:550000, watts:350, hours:8,  consum:10000, cycle:12, rate:200 }
+  };
+  var activePreset = null;
+  var highlightYears = 3;
+
+  function renderTco(){
+    var price = num($('tcoPrice').value);
+    var watts = num($('tcoWatts').value);
+    var hours = num($('tcoHours').value);
+    var rate  = num($('tcoRate').value) || 200;
+    var consum = num($('tcoConsum').value);
+    var cycle = num($('tcoCycle').value);
+
+    var kwhMonth = watts * hours * 30 / 1000;
+    var elec = kwhMonth * rate;
+    var consumM = (consum > 0 && cycle > 0) ? consum / cycle : 0;
+    var monthly = elec + consumM;
+    var y1 = price + monthly * 12;
+    var y3 = price + monthly * 36;
+
+    $('outElec').innerHTML = won(elec) + '<small>원</small>';
+    $('outConsum').innerHTML = won(consumM) + '<small>원</small>';
+    $('outMonthly').innerHTML = won(monthly) + '<small>원</small>';
+    $('out1y').textContent = won(y1) + '원';
+    $('out3y').textContent = won(y3) + '원';
+
+    var ratio = price > 0 ? (monthly / price * 100) : 0;
+    $('outRatio').textContent = ratio.toFixed(1) + '%';
+
+    $('row1y').classList.toggle('hl', highlightYears === 1);
+    $('row3y').classList.toggle('hl', highlightYears === 3);
+
+    var total = price + monthly * 36;
+    var pctA = total > 0 ? Math.max(0, Math.min(100, price / total * 100)) : 0;
+    $('barA').style.width = pctA.toFixed(1) + '%';
+    $('barB').style.width = (100 - pctA).toFixed(1) + '%';
+    $('legA').textContent = won(price) + '원';
+    $('legB').textContent = won(monthly * 36) + '원';
+
+    var note = '<b>계산 방식</b> — 월 전기요금 = 소비전력(W) × 하루 사용시간(h) × 30일 ÷ 1,000 × 단가(원/kWh) ≈ ' +
+      (Math.round(kwhMonth*10)/10) + ' kWh/월. 월 소모품비 = 소모품 가격 ÷ 교체 주기(개월). ' +
+      '누진제·계절 요금·대기전력·실제 가동률(제품은 항상 최대 전력으로 돌지 않습니다)은 반영되지 않으므로 실제 고지서와 차이가 날 수 있습니다.';
+    if(price === 0){
+      note += ' <b>제품 실구매가를 입력하면 총소유비용이 계산됩니다.</b>';
+    }
+    $('tcoNote').innerHTML = note;
+  }
+
+  /* ---------- recalc scheduling ---------- */
+  var pending = false;
+  function recalc(){ renderCompare(); renderTco(); }
+  function scheduleRecalc(){
+    if(pending) return;
+    pending = true;
+    requestAnimationFrame(function(){ pending = false; recalc(); });
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- tabs ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){ activatePanel(tab.dataset.target); });
+    tab.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        var idx = Array.prototype.indexOf.call(tabs, tab);
+        var next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus(); activatePanel(next.dataset.target);
+      }
+    });
+  });
+  function activatePanel(id){
+    tabs.forEach(function(t){
+      var on = t.dataset.target === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.panel').forEach(function(p){
+      p.hidden = p.id !== id;
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- preset ---------- */
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var key = chip.dataset.preset;
+      var p = PRESETS[key];
+      if(!p) return;
+      $('tcoName').value = p.name;
+      $('tcoPrice').value = won(p.price);
+      $('tcoWatts').value = String(p.watts);
+      $('tcoHours').value = String(p.hours);
+      $('tcoRate').value = String(p.rate);
+      $('tcoConsum').value = won(p.consum);
+      $('tcoCycle').value = String(p.cycle);
+      activePreset = key;
+      document.querySelectorAll('.chip').forEach(function(c){
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      recalc();
+    });
+  });
+
+  /* ---------- TCO link from compare ---------- */
+  document.querySelectorAll('[data-tco]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var k = btn.dataset.tco;
+      var r = compute(storeData(k));
+      var name = (document.querySelector('[data-name-for="'+k+'"]') || {}).textContent || ('판매처 ' + k);
+      $('tcoPrice').value = won(r.final);
+      $('tcoName').value = name + ' 실구매가';
+      highlightYears = Number(btn.dataset.years) || 3;
+      activePreset = null;
+      document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      activatePanel('panel-tco');
+      recalc();
+      toast(name + ' 실구매가 ' + won(r.final) + '원을 TCO 구매가로 적용했습니다');
+    });
+  });
+
+  /* ---------- reset ---------- */
+  $('resetCompare').addEventListener('click', function(){
+    var d = { nameA:'판매처 A', nameB:'판매처 B', saleA:'1,290,000', saleB:'1,340,000',
+      instA:'0', instB:'100,000', cardPctA:'5', cardPctB:'7', cardCapA:'50,000', cardCapB:'100,000',
+      pointA:'1', pointB:'30,000', shipA:'0', shipB:'3,000' };
+    Object.keys(d).forEach(function(id){ $(id).value = d[id]; });
+    $('pointUnitA').value = 'pct'; $('pointUnitB').value = 'won';
+    recalc();
+  });
+  $('resetTco').addEventListener('click', function(){
+    $('tcoName').value = '';
+    $('tcoPrice').value = ''; $('tcoWatts').value = ''; $('tcoHours').value = '';
+    $('tcoRate').value = '200'; $('tcoConsum').value = ''; $('tcoCycle').value = '';
+    activePreset = null;
+    document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+    recalc();
+  });
+
+  /* ---------- init ---------- */
+  document.querySelectorAll('input.num').forEach(function(el){
+    if(el.id === 'tcoName'){ el.addEventListener('input', scheduleRecalc); return; }
+    var id = el.id;
+    if(id.indexOf('cardPct') === 0 || id.indexOf('point') === 0 || id === 'tcoHours'){
+      bindDecimal(el);
+    } else {
+      bindWon(el);
+    }
+  });
+  ['nameA','nameB'].forEach(function(id){ $(id).addEventListener('input', scheduleRecalc); });
+  ['pointUnitA','pointUnitB'].forEach(function(id){ $(id).addEventListener('change', scheduleRecalc); });
+
+  recalc();
+  renderTco();
+})();
+</script>
+</body>
+</html>
