@@ -1,10 +1,10 @@
-# 최저가정보원 | 가전·생활 실구매가 & 유지비 계산기
+# 돈되는노트 | 가전·생활 실구매가 & 유지비 계산기
 
 판매처별 **실질 체감 구매가**와 가전제품의 **1년·3년 총소유비용(TCO)** 을 계산하는 무료 웹 유틸리티입니다.
 회원가입·설치·외부 라이브러리 없이 `index.html` 단일 파일로 동작하며, GitHub Pages로 정적 배포됩니다.
 
 - 배포 주소: https://turtlepark88-lab.github.io/price-calc/
-- 운영: [최저가정보원](https://goldmoneytree-us.blogspot.com/)
+- 운영: [돈되는노트](https://goldmoneytree-us.blogspot.com/)
 
 ## 기능
 
