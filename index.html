@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b3b5c">
 <title>최저가정보원 | 가전·생활 실구매가 &amp; 유지비 계산기</title>
-<meta name="description" content="판매처 A·B의 카드 청구할인·적립·배송비까지 반영한 실질 체감 구매가와, 가전제품의 월 전기요금·소모품비를 포함한 1년·3년 총소유비용(TCO)을 바로 계산합니다. 음식물처리기·건조기·공기청정기·제습기 프리셋 제공.">
-<meta name="keywords" content="실구매가 계산기, 가전 유지비, TCO 계산, 전기요금 계산, 카드 청구할인, 공기청정기 유지비, 제습기 전기요금, 건조기 전기요금, 음식물처리기 유지비">
+<meta name="description" content="판매처 A·B의 카드 청구할인·적립·배송비까지 반영한 실질 체감 구매가와, 가전제품의 월 전기요금·소모품비를 포함한 1년·3년 총소유비용(TCO)을 바로 계산합니다. 음식물처리기·건조기·공기청정기·제습기·가습기·전기요·미니건조기·전동칫솔 프리셋 제공.">
+<meta name="keywords" content="실구매가 계산기, 가전 유지비, TCO 계산, 전기요금 계산, 카드 청구할인, 공기청정기 유지비, 제습기 전기요금, 건조기 전기요금, 음식물처리기 유지비, 가습기 전기요금, 전기요 전기요금, 미니건조기 유지비, 전동칫솔 소모품비, 무이자 할부 비교">
 <meta name="author" content="최저가정보원">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://turtlepark88-lab.github.io/price-calc/">
@@ -43,6 +43,47 @@
   "description": "판매처별 카드 청구할인·적립·배송비를 반영한 실구매가 비교와 가전제품의 전기요금·소모품비를 포함한 1년·3년 총소유비용(TCO) 계산기.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "publisher": { "@type": "Organization", "name": "최저가정보원", "url": "https://goldmoneytree-us.blogspot.com/" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "카드 청구할인은 실구매가에 몇 %까지 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "카드 청구할인은 (판매가 − 즉시할인)에 입력한 할인율을 곱하고, 할인 한도 칸에서 자릅니다. 한도를 0으로 두면 한도 없이 계산합니다. 실제 청구할인은 카드사 전월실적·결제일·가맹점 조건에 따라 달라지고, 무이자 할부 결제는 청구할인 대상에서 빠지는 경우가 많습니다. 할부로 살 때의 유불리는 2호 계산기에서 비교하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "적립 포인트도 실구매가에서 빼야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "현금이나 청구할인처럼 바로 쓸 수 있는 포인트만 빼는 것이 맞습니다. 사용처가 제한되거나 최소 결제액·유효기간이 있으면 1포인트가 1원 가치가 아니므로 실제로 쓸 수 있는 만큼만 입력하세요. 계산기는 적립액이 결제액을 넘지 않도록 상한을 두고, 포인트를 현금으로 쓰지 못하는 조건이면 결과가 달라질 수 있다는 점을 화면에 함께 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가전 유지비(1년·3년 TCO)의 전기요금은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월 전기요금 = 소비전력(W) × 하루 사용시간 × 30일 ÷ 1,000 × 전기요금 단가(원/kWh)입니다. 50W 제품을 하루 24시간 쓰면 월 36kWh, 200원/kWh 기준 7,200원입니다. 누진제·계절별 요금·대기전력과 실제 가동률(제품은 늘 최대 전력으로 돌지 않습니다)은 반영되지 않아 고지서와 차이가 날 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일시불 할인과 무이자 할부 중 무엇이 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일시불 할인율이 손익분기 할인율보다 높으면 일시불, 낮으면 무이자 할부가 유리합니다. 손익분기 할인율은 (할부 기간의 세후 운용이자 − 추가 포인트·청구할인) ÷ 상품가로 계산합니다. 내 조건의 차액과 손익분기 할인율은 2호 계산기에서, 전세·대출 금리 비교는 4호 계산기에서 확인할 수 있습니다."
+      }
+    }
+  ]
 }
 </script>
 
@@ -258,6 +299,41 @@
     transition:opacity .2s, transform .2s; z-index:50; max-width:calc(100% - 32px);
   }
   .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  /* ---------- series nav / copy / faq ---------- */
+  header.site nav.pagenav{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+  header.site nav.pagenav a{
+    color:#fff; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
+  }
+  header.site nav.pagenav a:hover{background:rgba(255,255,255,.2); text-decoration:none}
+  header.site nav.pagenav a[aria-current="page"]{background:#fff; color:var(--brand); border-color:#fff}
+  .presets-title{font-size:11.5px; font-weight:800; color:#7a8798; letter-spacing:.4px; margin:0 0 7px}
+  .presets-title + .presets-title{margin-top:14px}
+  .resrow{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .copybtn{
+    appearance:none; font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; letter-spacing:-.2px;
+    border:1px solid #cfd9e6; background:#fff; color:var(--brand); border-radius:9px; padding:8px 12px;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .copybtn:hover{background:#f2f7fb; border-color:#bcd3e8}
+  .copybtn.copied{background:var(--win-bg); border-color:#8fd3c0; color:#0b5d51}
+  section.faqwrap{padding-top:4px}
+  h2.sect{font-size:18px; letter-spacing:-.4px; margin:26px 0 10px; word-break:keep-all}
+  .faq{display:grid; gap:10px}
+  .faq details{background:#fff; border:1px solid var(--line); border-radius:12px; padding:0; box-shadow:var(--shadow)}
+  .faq summary{cursor:pointer; padding:13px 15px; font-size:14px; font-weight:700; letter-spacing:-.2px}
+  .faq .a{padding:0 15px 14px; font-size:13.5px; color:var(--ink-soft); word-break:keep-all; line-height:1.7}
+  .faq .a p{margin:0}
+  .crosslink{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:22px}
+  @media (max-width:760px){ .crosslink{grid-template-columns:1fr} }
+  .crosslink a{
+    display:flex; flex-direction:column; gap:3px; background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:13px 15px; color:inherit; box-shadow:var(--shadow);
+  }
+  .crosslink a:hover{border-color:#bcd3e8; text-decoration:none}
+  .crosslink b{font-size:13px; letter-spacing:-.2px}
+  .crosslink span{font-size:11.5px; color:var(--ink-soft); word-break:keep-all}
 </style>
 </head>
 <body>
@@ -272,6 +348,12 @@
       <span class="go">블로그 바로가기 ↗</span>
     </a>
     <p class="tagline">카드 청구할인·포인트·배송비까지 넣은 <b>진짜 내 돈</b>으로 판매처를 비교하고, 전기요금·소모품비까지 더한 <b>1년·3년 총소유비용</b>으로 다시 확인하세요.</p>
+    <nav class="pagenav" aria-label="계산기 시리즈">
+      <a href="https://turtlepark88-lab.github.io/price-calc/" aria-current="page">1호 실구매가·유지비</a>
+      <a href="https://turtlepark88-lab.github.io/installment-calc/">2호 일시불 vs 할부</a>
+      <a href="https://turtlepark88-lab.github.io/tax-calc/">3호 연말정산 절세</a>
+      <a href="https://turtlepark88-lab.github.io/loan-calc/">4호 전월세·대출</a>
+    </nav>
   </div>
 </header>
 
@@ -401,7 +483,7 @@
         </article>
       </div>
       <p class="footnote"><b>계산 방식</b> — 실질 체감 구매가 = (판매가 − 즉시할인) − 카드 청구할인 − 적립 포인트 + 배송비. 카드 청구할인은 (판매가 − 즉시할인)에 할인율을 곱하고 한도에서 자릅니다. 적립 포인트는 현금처럼 쓸 수 있는 조건일 때만 그대로 빼며, 실제 사용 조건(최소 결제액·유효기간)은 판매처 안내를 확인하세요.</p>
-      <div class="resetrow"><button class="mini" id="resetCompare">A·B 입력 초기화</button></div>
+      <div class="resrow"><button class="copybtn" id="copyCompare" type="button">계산 결과 복사</button><button class="mini" id="resetCompare">A·B 입력 초기화</button></div>
     </div>
 
     <!-- AdSense 슬롯: 승인 후 아래 주석을 실제 광고 코드로 교체하세요.
@@ -414,11 +496,21 @@
   <section class="panel" id="panel-tco" role="tabpanel" aria-labelledby="tab-b" hidden>
     <p class="intro">가전은 사는 순간의 가격보다 <strong>쓰는 동안 나가는 돈</strong>이 더 큽니다. 소비전력과 하루 사용시간으로 월 전기요금을, 교체 주기로 소모품비를 계산해 1년·3년 총소유비용을 보여줍니다.</p>
 
-    <div class="presets" role="group" aria-label="제품 프리셋">
+    <p class="presets-title">기본 프리셋</p>
+    <div class="presets" role="group" aria-label="기본 제품 프리셋">
       <button class="chip" data-preset="food" aria-pressed="false">미닉스 음식물처리기</button>
       <button class="chip" data-preset="dryer" aria-pressed="false">건조기</button>
       <button class="chip" data-preset="air" aria-pressed="false">공기청정기</button>
       <button class="chip" data-preset="dehum" aria-pressed="false">제습기</button>
+    </div>
+
+    <p class="presets-title">최근 특가 품목 프리셋</p>
+    <div class="presets" role="group" aria-label="최근 특가 품목 프리셋">
+      <button class="chip" data-preset="humid" aria-pressed="false">가열식 가습기 · 케리프</button>
+      <button class="chip" data-preset="blanket" aria-pressed="false">카본 전기요 · 일신</button>
+      <button class="chip" data-preset="minidryer" aria-pressed="false">미니건조기 · 위닉스</button>
+      <button class="chip" data-preset="purifier" aria-pressed="false">공기청정기 · 쿠쿠</button>
+      <button class="chip" data-preset="toothbrush" aria-pressed="false">전동칫솔 · 소닉케어</button>
     </div>
 
     <div class="grid2">
@@ -494,6 +586,7 @@
         </article>
 
         <div class="footnote" id="tcoNote"></div>
+        <div class="resrow"><button class="copybtn" id="copyTco" type="button">계산 결과 복사</button></div>
       </div>
     </div>
 
@@ -516,10 +609,54 @@
 
 </main>
 
+<section class="wrap" aria-label="계산기 시리즈">
+  <div class="crosslink">
+    <a href="https://turtlepark88-lab.github.io/installment-calc/">
+      <b>2호 · 일시불 vs 무이자 할부 →</b>
+      <span>일부 선납·카드 청구할인까지 넣어 어느 쪽이 얼마 유리한지, 손익분기 할인율까지</span>
+    </a>
+    <a href="https://turtlepark88-lab.github.io/tax-calc/">
+      <b>3호 · 연말정산 절세 →</b>
+      <span>연금계좌·고향사랑기부·월세·카드·전세자금대출 공제로 돌려받는 돈</span>
+    </a>
+    <a href="https://turtlepark88-lab.github.io/loan-calc/">
+      <b>4호 · 전월세 전환·대출 갈아타기 →</b>
+      <span>반전세 월세와 전세대출 이자, 기금·은행 대환 실익과 손익분기 개월</span>
+    </a>
+  </div>
+</section>
+
+<section class="wrap faqwrap" aria-labelledby="faqTitle">
+  <h2 class="sect" id="faqTitle">자주 묻는 질문</h2>
+  <div class="faq">
+    <details>
+      <summary>카드 청구할인은 실구매가에 몇 %까지 반영되나요?</summary>
+      <div class="a"><p>카드 청구할인은 (판매가 − 즉시할인)에 입력한 할인율을 곱하고, 할인 한도 칸에서 자릅니다. 한도를 0으로 두면 한도 없이 계산합니다. 실제 청구할인은 카드사 전월실적·결제일·가맹점 조건에 따라 달라지고, 무이자 할부 결제는 청구할인 대상에서 빠지는 경우가 많습니다. 할부로 살 때의 유불리는 2호 계산기에서 비교하세요.</p></div>
+    </details>
+    <details>
+      <summary>적립 포인트도 실구매가에서 빼야 하나요?</summary>
+      <div class="a"><p>현금이나 청구할인처럼 바로 쓸 수 있는 포인트만 빼는 것이 맞습니다. 사용처가 제한되거나 최소 결제액·유효기간이 있으면 1포인트가 1원 가치가 아니므로 실제로 쓸 수 있는 만큼만 입력하세요. 계산기는 적립액이 결제액을 넘지 않도록 상한을 두고, 포인트를 현금으로 쓰지 못하는 조건이면 결과가 달라질 수 있다는 점을 화면에 함께 표시합니다.</p></div>
+    </details>
+    <details>
+      <summary>가전 유지비(1년·3년 TCO)의 전기요금은 어떻게 계산하나요?</summary>
+      <div class="a"><p>월 전기요금 = 소비전력(W) × 하루 사용시간 × 30일 ÷ 1,000 × 전기요금 단가(원/kWh)입니다. 50W 제품을 하루 24시간 쓰면 월 36kWh, 200원/kWh 기준 7,200원입니다. 누진제·계절별 요금·대기전력과 실제 가동률(제품은 늘 최대 전력으로 돌지 않습니다)은 반영되지 않아 고지서와 차이가 날 수 있습니다.</p></div>
+    </details>
+    <details>
+      <summary>일시불 할인과 무이자 할부 중 무엇이 유리한가요?</summary>
+      <div class="a"><p>일시불 할인율이 손익분기 할인율보다 높으면 일시불, 낮으면 무이자 할부가 유리합니다. 손익분기 할인율은 (할부 기간의 세후 운용이자 − 추가 포인트·청구할인) ÷ 상품가로 계산합니다. 내 조건의 차액과 손익분기 할인율은 2호 계산기에서, 전세·대출 금리 비교는 4호 계산기에서 확인할 수 있습니다.</p></div>
+    </details>
+  </div>
+</section>
+
 <footer class="site">
   <div class="wrap">
     <div>© 2026 최저가정보원 · 본 계산기는 참고용이며 실제 청구 금액은 판매처·카드사·한전 요금제에 따라 달라질 수 있습니다.</div>
     <nav>
+      <a href="https://turtlepark88-lab.github.io/">허브</a>
+      <a href="https://turtlepark88-lab.github.io/price-calc/">1호 실구매가·유지비</a>
+      <a href="https://turtlepark88-lab.github.io/installment-calc/">2호 일시불 vs 할부</a>
+      <a href="https://turtlepark88-lab.github.io/tax-calc/">3호 연말정산 절세</a>
+      <a href="https://turtlepark88-lab.github.io/loan-calc/">4호 전월세·대출</a>
       <a href="https://goldmoneytree-us.blogspot.com/" target="_blank" rel="noopener">블로그</a>
       <a href="https://goldmoneytree-us.blogspot.com/p/blog-page.html" target="_blank" rel="noopener">개인정보처리방침</a>
     </nav>
@@ -633,10 +770,16 @@
     food:  { name:'미닉스 음식물처리기', price:590000, watts:550,  hours:3,  consum:20000, cycle:3,  rate:200, url:'https://link.coupang.com/a/jfxjrPzTXg' },
     dryer: { name:'건조기(히트펌프 9kg)', price:990000, watts:800, hours:1.5, consum:15000, cycle:12, rate:200, url:'https://link.coupang.com/a/jfHBmKt1hs' },
     air:   { name:'공기청정기(30평형)', price:600000, watts:50,  hours:24, consum:40000, cycle:12, rate:200, url:'https://link.coupang.com/a/jfHE3VYRW0' },
-    dehum: { name:'제습기(16L)',        price:550000, watts:350, hours:8,  consum:10000, cycle:12, rate:200, url:'https://link.coupang.com/a/jfHKbT7JLM' }
+    dehum: { name:'제습기(16L)',        price:550000, watts:350, hours:8,  consum:10000, cycle:12, rate:200, url:'https://link.coupang.com/a/jfHKbT7JLM' },
+    humid: { name:'가열식 가습기 케리프 KLH-9000UV', price:154750, watts:350, hours:8, consum:20000, cycle:12, rate:200, url:'https://link.coupang.com/a/jhaUyikz1w' },
+    blanket:{ name:'카본 전기요 일신 에어퀄팅 HI-2025S', price:97780, watts:200, hours:8, consum:0, cycle:12, rate:200, url:'https://link.coupang.com/a/jhRYyFzGjQ' },
+    minidryer:{ name:'미니건조기 위닉스 HS4E400-OYK', price:290440, watts:600, hours:2, consum:20000, cycle:12, rate:200, url:'https://link.coupang.com/a/jiP8TX6sV2' },
+    purifier:{ name:'공기청정기 쿠쿠 T8700', price:145870, watts:40, hours:24, consum:60000, cycle:12, rate:200, url:'https://link.coupang.com/a/jjwOmcQyAe' },
+    toothbrush:{ name:'전동칫솔 소닉케어 3100', price:53300, watts:2, hours:0.1, consum:12000, cycle:3, rate:200, url:'https://link.coupang.com/a/jkuPaVrFKK' }
   };
   var activePreset = null;
   var highlightYears = 3;
+  var lastTco = null;
 
   function updatePartnerLink(key){
     var a = $('pcLink'), sub = $('pcFor');
@@ -692,6 +835,9 @@
       note += ' <b>제품 실구매가를 입력하면 총소유비용이 계산됩니다.</b>';
     }
     $('tcoNote').innerHTML = note;
+
+    lastTco = { name: ($('tcoName').value || '제품'), price:price, elec:elec, consumM:consumM,
+                monthly:monthly, y1:y1, y3:y3, kwh:kwhMonth };
   }
 
   /* ---------- recalc scheduling ---------- */
@@ -794,6 +940,70 @@
     updatePartnerLink(null);
     recalc();
   });
+
+  /* ---------- 결과 복사 ---------- */
+  function copyFallback(text, done){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    }catch(e){
+      toast('이 브라우저에서는 자동 복사가 막혔습니다. 화면의 값을 길게 눌러 복사하세요.');
+    }
+  }
+  function copyText(text, btn){
+    var label = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', label);
+    var done = function(){
+      btn.textContent = '복사됨 ✓';
+      btn.classList.add('copied');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function(){ btn.textContent = label; btn.classList.remove('copied'); }, 2000);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ copyFallback(text, done); });
+    } else {
+      copyFallback(text, done);
+    }
+  }
+  function compareText(){
+    var A = storeData('A'), B = storeData('B');
+    var rA = compute(A), rB = compute(B);
+    var out = ['[실구매가 비교] ' + A.name + ' ' + won(rA.final) + '원 vs ' + B.name + ' ' + won(rB.final) + '원'];
+    var diff = Math.abs(rA.final - rB.final);
+    if(diff < 1){
+      out.push('결과: 두 판매처 실구매가 동일');
+    } else {
+      out.push('결과: ' + (rA.final < rB.final ? A.name : B.name) + '이 ' + won(diff) + '원 유리');
+    }
+    out.push(A.name + ' = ' + won(A.sale) + ' − 즉시할인 ' + won(A.inst) + ' − 카드할인 ' + won(rA.cardDisc) +
+      ' − 적립 ' + won(rA.point) + ' + 배송 ' + won(A.ship) + ' = ' + won(rA.final) + '원');
+    out.push(B.name + ' = ' + won(B.sale) + ' − 즉시할인 ' + won(B.inst) + ' − 카드할인 ' + won(rB.cardDisc) +
+      ' − 적립 ' + won(rB.point) + ' + 배송 ' + won(B.ship) + ' = ' + won(rB.final) + '원');
+    out.push('출처: https://turtlepark88-lab.github.io/price-calc/');
+    return out.join('\n');
+  }
+  function tcoText(){
+    var t = lastTco;
+    if(!t) return '';
+    return ['[총소유비용(TCO)] ' + t.name,
+      '실구매가 ' + won(t.price) + '원 + 월 유지비 ' + won(t.monthly) + '원 (전기 ' + won(t.elec) + '원 + 소모품 ' + won(t.consumM) + '원)',
+      '1년 ' + won(t.y1) + '원 · 3년 ' + won(t.y3) + '원',
+      '출처: https://turtlepark88-lab.github.io/price-calc/'].join('\n');
+  }
+
+  /* ---------- 초기화·복사 버튼 ---------- */
+  $('copyCompare').addEventListener('click', function(){ copyText(compareText(), this); });
+  $('copyTco').addEventListener('click', function(){ copyText(tcoText(), this); });
 
   /* ---------- init ---------- */
   updatePartnerLink(null);
