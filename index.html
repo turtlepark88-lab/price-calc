@@ -334,6 +334,19 @@
   .crosslink a:hover{border-color:#bcd3e8; text-decoration:none}
   .crosslink b{font-size:13px; letter-spacing:-.2px}
   .crosslink span{font-size:11.5px; color:var(--ink-soft); word-break:keep-all}
+  /* ---------- 티스토리 비교 글 연결 ---------- */
+  .blogbox{margin-top:16px; border:1px solid var(--line); background:linear-gradient(180deg,#f6faf9,#fff); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow)}
+  .blogbox .bb-head{display:flex; align-items:center; gap:10px; justify-content:space-between; flex-wrap:wrap}
+  .blogbox .bb-title{font-size:13.5px; font-weight:800; letter-spacing:-.3px; color:var(--brand); display:flex; align-items:center; gap:7px}
+  .blogbox .bb-title::before{content:""; width:4px; height:14px; border-radius:2px; background:var(--brand-2)}
+  .blogbox .bb-all{font-size:12px; font-weight:800; color:var(--brand-2); white-space:nowrap}
+  .blogbox .bb-all:hover{text-decoration:underline}
+  .blogbox ul{list-style:none; margin:11px 0 0; padding:0; display:grid; gap:8px}
+  @media (min-width:761px){ .blogbox ul{grid-template-columns:repeat(2,1fr)} .blogbox li:only-child{grid-column:1 / -1} }
+  .blogbox li a{display:flex; flex-direction:column; gap:3px; height:100%; border:1px solid #e6eef5; background:#fff; border-radius:10px; padding:10px 12px; color:inherit}
+  .blogbox li a:hover, .blogbox li a:focus-visible{border-color:#bcd3e8; text-decoration:none}
+  .blogbox li b{font-size:12.5px; letter-spacing:-.2px; color:var(--ink); line-height:1.45; word-break:keep-all}
+  .blogbox li span{font-size:11.5px; color:#7a8798; line-height:1.55; word-break:keep-all}
 </style>
 </head>
 <body>
@@ -484,6 +497,16 @@
       </div>
       <p class="footnote"><b>계산 방식</b> — 실질 체감 구매가 = (판매가 − 즉시할인) − 카드 청구할인 − 적립 포인트 + 배송비. 카드 청구할인은 (판매가 − 즉시할인)에 할인율을 곱하고 한도에서 자릅니다. 적립 포인트는 현금처럼 쓸 수 있는 조건일 때만 그대로 빼며, 실제 사용 조건(최소 결제액·유효기간)은 판매처 안내를 확인하세요.</p>
       <div class="resrow"><button class="copybtn" id="copyCompare" type="button">계산 결과 복사</button><button class="mini" id="resetCompare">A·B 입력 초기화</button></div>
+      <nav class="blogbox" aria-label="티스토리 비교 글">
+        <div class="bb-head">
+          <span class="bb-title">실구매가 비교에 이어 볼 글</span>
+          <a class="bb-all" href="https://mystory20808.tistory.com" target="_blank" rel="noopener">최저가정보원 블로그 전체 보기 →</a>
+        </div>
+        <ul>
+          <li><a href="https://mystory20808.tistory.com/3" target="_blank" rel="noopener"><b>가전 최저가, 표시가로 고르면 손해</b><span>카드할인·전기세·필터값까지 넣은 3년 총소유비용 계산법</span></a></li>
+          <li><a href="https://mystory20808.tistory.com/1" target="_blank" rel="noopener"><b>미닉스 음식물처리기 mini vs PRO vs MAX</b><span>3사 최저가 비교</span></a></li>
+        </ul>
+      </nav>
     </div>
 
     <!-- AdSense 슬롯: 승인 후 아래 주석을 실제 광고 코드로 교체하세요.
@@ -587,6 +610,17 @@
 
         <div class="footnote" id="tcoNote"></div>
         <div class="resrow"><button class="copybtn" id="copyTco" type="button">계산 결과 복사</button></div>
+        <nav class="blogbox" aria-label="티스토리 비교 글">
+          <div class="bb-head">
+            <span class="bb-title">3년 유지비·총비용 비교 글</span>
+            <a class="bb-all" href="https://mystory20808.tistory.com" target="_blank" rel="noopener">최저가정보원 블로그 전체 보기 →</a>
+          </div>
+          <ul>
+            <li><a href="https://mystory20808.tistory.com/8" target="_blank" rel="noopener"><b>미니건조기 4kg vs 5kg 차이</b><span>위닉스 HS4E400 vs 미닉스 MNMD-200G, 전기세·3년 유지비</span></a></li>
+            <li><a href="https://mystory20808.tistory.com/9" target="_blank" rel="noopener"><b>쿠쿠 T8700 vs 블루스카이</b><span>20만원대 공기청정기 3년 총비용 비교</span></a></li>
+            <li><a href="https://mystory20808.tistory.com/10" target="_blank" rel="noopener"><b>소닉케어 3100 vs 오랄비 iO5</b><span>전동칫솔 3년 유지비 15만원 비교</span></a></li>
+          </ul>
+        </nav>
       </div>
     </div>
 
