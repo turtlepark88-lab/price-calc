@@ -704,6 +704,14 @@
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
   var won = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
+  /* 100원 미만은 소수 첫째 자리까지 표기(예: 전동칫솔 월 전기요금 1.2원) */
+  var wonSmall = function(n){
+    var r = Math.round(n*10)/10;
+    if(Math.abs(r) >= 100) return won(n);
+    return (r % 1 === 0) ? won(r) : r.toFixed(1);
+  };
+  /* 1kWh 미만은 소수 둘째 자리까지(예: 0.01kWh/월) */
+  var kwhText = function(k){ return k < 1 ? (Math.round(k*100)/100).toFixed(2) : (Math.round(k*10)/10).toString(); };
   var num = function(v){ var s = String(v||'').replace(/[^0-9.]/g,''); var n = parseFloat(s); return isFinite(n) ? n : 0; };
 
   /* ---------- comma formatting on typing ---------- */
@@ -843,7 +851,7 @@
     var y1 = price + monthly * 12;
     var y3 = price + monthly * 36;
 
-    $('outElec').innerHTML = won(elec) + '<small>원</small>';
+    $('outElec').innerHTML = wonSmall(elec) + '<small>원</small>';
     $('outConsum').innerHTML = won(consumM) + '<small>원</small>';
     $('outMonthly').innerHTML = won(monthly) + '<small>원</small>';
     $('out1y').textContent = won(y1) + '원';
@@ -863,7 +871,7 @@
     $('legB').textContent = won(monthly * 36) + '원';
 
     var note = '<b>계산 방식</b> — 월 전기요금 = 소비전력(W) × 하루 사용시간(h) × 30일 ÷ 1,000 × 단가(원/kWh) ≈ ' +
-      (Math.round(kwhMonth*10)/10) + ' kWh/월. 월 소모품비 = 소모품 가격 ÷ 교체 주기(개월). ' +
+      kwhText(kwhMonth) + ' kWh/월. 월 소모품비 = 소모품 가격 ÷ 교체 주기(개월). ' +
       '누진제·계절 요금·대기전력·실제 가동률(제품은 항상 최대 전력으로 돌지 않습니다)은 반영되지 않으므로 실제 고지서와 차이가 날 수 있습니다.';
     if(price === 0){
       note += ' <b>제품 실구매가를 입력하면 총소유비용이 계산됩니다.</b>';
@@ -1030,7 +1038,7 @@
     var t = lastTco;
     if(!t) return '';
     return ['[총소유비용(TCO)] ' + t.name,
-      '실구매가 ' + won(t.price) + '원 + 월 유지비 ' + won(t.monthly) + '원 (전기 ' + won(t.elec) + '원 + 소모품 ' + won(t.consumM) + '원)',
+      '실구매가 ' + won(t.price) + '원 + 월 유지비 ' + won(t.monthly) + '원 (전기 ' + wonSmall(t.elec) + '원 + 소모품 ' + won(t.consumM) + '원)',
       '1년 ' + won(t.y1) + '원 · 3년 ' + won(t.y3) + '원',
       '출처: https://turtlepark88-lab.github.io/price-calc/'].join('\n');
   }
